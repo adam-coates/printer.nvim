@@ -1,14 +1,12 @@
 # printer.nvim
 
-A Neovim plugin for live printing to thermal receipt printers. Type and watch your text print in real-time!
+A Neovim plugin for live printing to thermal receipt printers.
 
 ## Features
 
 - 🖨️ **Live printing mode** - prints as you type with word wrapping
 - ✂️ **Auto-cut on ESC** - press escape to cut the paper
 - 📏 **Visual column guide** - shows 48-character printer boundary
-- 📝 **Word wrapping** - intelligently wraps long words
-- 🎯 **Print buffer/selection/line** - flexible printing options
 
 ## Requirements
 
@@ -100,7 +98,7 @@ lsusb | grep -i printer
 
 - `<leader>pb` - Print buffer
 - `<leader>pl` - Print current line
-- `<leader>pp` - Print visual selection
+- `<leader>pp` - Print visual selection (_not currently working_)
 - `<leader>pL` - Toggle live mode
 
 ## Configuration
@@ -142,7 +140,3 @@ Make sure `pyproject.toml` is in the scripts directory and run:
 cd ~/.local/share/nvim/lazy/printer.nvim/scripts
 uv sync
 ```
-
-## License
-
-MIT
