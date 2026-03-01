@@ -1,6 +1,6 @@
 local M = {}
 
--- Configuration
+-- Config defaults
 M.config = {
 	python_cmd = "uv run",
 	printer_vendor_id = "0x04B8",
@@ -84,6 +84,9 @@ local function print_to_printer(text, no_cut)
 	f:close()
 
 	local cut_flag = no_cut and "--no-cut" or ""
+	-- well here I would rather not create a sub-process! Looking for updated way here
+	-- Also a pure lua way would be better than a python-way. Here at least everything
+	-- is containerized to a uv env.
 	local cmd = {
 		"sh",
 		"-c",
@@ -119,7 +122,7 @@ function M.print_buffer()
 	vim.notify(string.format("Printed %d lines (wrapped to %d) ✓", #lines, #wrapped_lines), vim.log.levels.INFO)
 end
 
--- Print visual selection (with word wrapping)
+-- not working yet. Need to get the actual lines. If the line is 1 then the start line becomes -1
 function M.print_selection()
 	local start_line = vim.fn.line("'<")
 	local end_line = vim.fn.line("'>")
@@ -130,7 +133,7 @@ function M.print_selection()
 	vim.notify(string.format("Printed selection (%d lines) ✓", #wrapped_lines), vim.log.levels.INFO)
 end
 
--- Print current line (with word wrapping)
+-- Print current line
 function M.print_current_line()
 	local line = vim.api.nvim_get_current_line()
 	local wrapped_lines = wrap_buffer_lines({ line }, M.config.line_width)
