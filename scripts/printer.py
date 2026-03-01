@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """
-Live receipt printer - prints lines without cutting
+Live receipt printer
+Basic python script to accept arguments for
+1. vendor-id
+2. product-id
+3. whether or not to cut or not
+
+(some printers not able to cut as such should be disabled)
+
 """
 
 import argparse
@@ -17,18 +24,14 @@ def main():
     try:
         from escpos.printer import Usb
 
-        # Convert hex strings to integers
         vendor_id = int(args.vendor_id, 16)
         product_id = int(args.product_id, 16)
 
-        # Initialize printer
         p = Usb(vendor_id, product_id)
 
-        # Read and print from stdin
         for line in sys.stdin:
             p.text(line)
 
-        # Only cut if requested
         if not args.no_cut:
             p.text("\n\n")
             p.cut()
